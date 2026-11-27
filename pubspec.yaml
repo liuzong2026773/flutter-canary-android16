@@ -1,7 +1,7 @@
 name: canary_test
-description: "Canary step 3: same minimal app + all v2 plugins EXCEPT ML Kit, to test whether ML Kit is the crash cause."
+description: "Canary step 4: same minimal app + step-3 plugins + TFLite (tflite_flutter) with a real pose model loaded at startup, to test whether TFLite is a viable ML Kit replacement."
 publish_to: 'none'
-version: 1.0.2+3
+version: 1.0.3+4
 
 environment:
   sdk: ^3.14.0
@@ -19,6 +19,7 @@ dependencies:
   path: 1.9.1
   http: 1.6.0
   geolocator: 13.0.4
+  tflite_flutter: 0.12.1
 
 dev_dependencies:
   flutter_test:
@@ -27,3 +28,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/pose_landmarks_lite.tflite
