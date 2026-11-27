@@ -16,7 +16,7 @@ class CanaryApp extends StatelessWidget {
         appBar: AppBar(title: const Text('Canary Test')),
         body: const Center(
           child: Text(
-            'Canary OK\nFlutter 3.50.1\nno plugins',
+            'Canary step2\nall v2 plugins',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 28),
           ),
