@@ -16,7 +16,7 @@ class CanaryApp extends StatelessWidget {
         appBar: AppBar(title: const Text('Canary Test')),
         body: const Center(
           child: Text(
-            'Canary step2\nall v2 plugins',
+            'Canary step3\nno ML Kit',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 28),
           ),
