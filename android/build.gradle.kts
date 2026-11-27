@@ -23,8 +23,17 @@ subprojects {
 // Kotlin 编译默认跟 JDK 走（CI 是 JDK 21），Kotlin 2.x 会报
 // "Inconsistent JVM Target Compatibility" 而失败。把所有模块
 // （App + 全部插件）的 Java/Kotlin 编译目标统一到 17。
-// 注意：不能用 subprojects afterEvaluate（:app 已被评估，会抛错），
-// 改用 tasks.withType + configureEach，在任务实现时再统一覆盖。
+// 写法要点：
+// - 不能用 subprojects afterEvaluate（:app 已被评估，会抛错）；
+// - 只改任务级 JavaCompile 不够（校验读的是 compileOptions 里的值），
+//   所以用 gradle.afterProject 在各模块评估完后改 compileOptions；
+// - Kotlin 目标改任务级 compilerOptions（已验证生效，21→17）。
+gradle.afterProject { project ->
+    project.extensions.findByType<com.android.build.gradle.BaseExtension>()?.let {
+        it.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+        it.compileOptions.targetCompatibility = JavaVersion.VERSION_17
+    }
+}
 subprojects {
     tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
         sourceCompatibility = "17"
